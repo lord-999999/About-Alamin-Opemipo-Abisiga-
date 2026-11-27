@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Portfolio of Alamin Opemipo Abisiga, a young web developer from Nigeria.">
+  <title>Alamin Opemipo Abisiga | Web Developer</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --bg-alt: #1e293b;
+      --card: #1e293b;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --accent: #22c55e;
+      --accent-2: #38bdf8;
+      --radius: 14px;
+      --shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+    }
+
+    body.light {
+      --bg: #f8fafc;
+      --bg-alt: #e2e8f0;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --shadow: 0 10px 30px rgba(15, 23, 42, 0.1);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      transition: background 0.3s, color 0.3s;
+    }
+
+    a { color: var(--accent-2); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    section { padding: 80px 8%; }
+    section:nth-of-type(even) { background: var(--bg-alt); }
+
+    h1, h2, h3 { line-height: 1.2; }
+    h2 { font-size: 2rem; margin-bottom: 1.5rem; text-align: center; }
+    h2 span { color: var(--accent); }
+
+    /* Navigation */
+    nav {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 8%;
+      background: var(--bg);
+      box-shadow: var(--shadow);
+      z-index: 100;
+    }
+
+    .logo { font-weight: 700; font-size: 1.2rem; color: var(--accent); }
+
+    nav ul { display: flex; gap: 1.5rem; list-style: none; align-items: center; }
+    nav a { color: var(--text); font-weight: 500; }
+    nav a:hover { color: var(--accent); text-decoration: none; }
+
+    .theme-btn {
+      background: none;
+      border: 2px solid var(--accent);
+      color: var(--text);
+      padding: 0.3rem 0.7rem;
+      border-radius: 20px;
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+
+    .menu-toggle {
+      display: none;
+      background: none;
+      border: none;
+      color: var(--text);
+      font-size: 1.6rem;
+      cursor: pointer;
+    }
+
+    /* Hero */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: flex-start;
+      padding-top: 6rem;
+      background: radial-gradient(circle at top right, rgba(56,189,248,0.15), transparent 50%),
+                  radial-gradient(circle at bottom left, rgba(34,197,94,0.15), transparent 50%);
+    }
+
+    .hero .greeting { color: var(--accent); font-family: monospace; font-size: 1.1rem; }
+    .hero h1 { font-size: clamp(2.2rem, 6vw, 4rem); margin: 0.5rem 0; }
+    .hero .role { font-size: clamp(1.1rem, 3vw, 1.6rem); color: var(--muted); }
+    .hero .role strong { color: var(--accent-2); }
+    .hero p.tagline { margin-top: 1rem; max-width: 600px; color: var(--muted); }
+
+    .buttons { margin-top: 2rem; display: flex; gap: 1rem; flex-wrap: wrap; }
+
+    .btn {
+      display: inline-block;
+      padding: 0.75rem 1.6rem;
+      border-radius: 8px;
+      font-weight: 600;
+      border: 2px solid var(--accent);
+      color: var(--text);
+      transition: transform 0.2s, background 0.2s;
+    }
+    .btn.primary { background: var(--accent); color: #0f172a; }
+    .btn:hover { transform: translateY(-3px); text-decoration: none; }
+
+    /* About */
+    .about-text {
+      max-width: 800px;
+      margin: 0 auto;
+      text-align: center;
+      color: var(--muted);
+      font-size: 1.05rem;
+    }
+
+    .about-text p + p { margin-top: 1rem; }
+
+    /* Skills */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .skill-card {
+      background: var(--card);
+      padding: 1.8rem;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    .skill-card h3 { color: var(--accent-2); margin-bottom: 1rem; }
+
+    .skill-item { margin-bottom: 0.9rem; }
+    .skill-item .label { display: flex; justify-content: space-between; font-size: 0.95rem; }
+    .bar {
+      height: 8px;
+      background: var(--bg);
+      border-radius: 4px;
+      overflow: hidden;
+      margin-top: 0.3rem;
+    }
+    .fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      border-radius: 4px;
+      width: 0;
+      transition: width 1.2s ease;
+    }
+
+    .learning { color: var(--muted); font-size: 0.9rem; margin-top: 0.5rem; }
+
+    /* Projects */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.8rem;
+    }
+
+    .project-card {
+      background: var(--card);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 1.8rem;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.25s;
+    }
+    .project-card:hover { transform: translateY(-6px); }
+
+    .project-card h3 { margin-bottom: 0.6rem; }
+    .project-card p { color: var(--muted); flex-grow: 1; margin-bottom: 1rem; }
+
+    .tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 1rem; }
+    .tags span {
+      font-size: 0.75rem;
+      background: var(--bg);
+      padding: 0.2rem 0.6rem;
+      border-radius: 12px;
+      color: var(--accent-2);
+    }
+
+    .project-links { display: flex; gap: 1rem; font-weight: 600; }
+
+    /* Contact */
+    .contact { text-align: center; }
+    .contact p { color: var(--muted); max-width: 600px; margin: 0 auto 1.5rem; }
+    .social { display: flex; justify-content: center; gap: 1.5rem; flex-wrap: wrap; }
+
+    footer {
+      text-align: center;
+      padding: 2rem;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    /* Fade-in animation */
+    .reveal { opacity: 0; transform: translateY(30px); transition: all 0.7s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .menu-toggle { display: block; }
+      nav ul {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        flex-direction: column;
+        background: var(--bg);
+        padding: 1rem 8%;
+        box-shadow: var(--shadow);
+      }
+      nav ul.open { display: flex; }
+      section { padding: 60px 6%; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav>
+    <div class="logo">AOA</div>
+    <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">&#9776;</button>
+    <ul id="navMenu">
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#contact">Contact</a></li>
+      <li><button class="theme-btn" id="themeToggle">Light Mode</button></li>
+    </ul>
+  </nav>
+
+  <!-- Hero -->
+  <section class="hero" id="home">
+    <p class="greeting">Hello, I am</p>
+    <h1>Alamin Opemipo Abisiga</h1>
+    <p class="role">I am a <strong>Web Developer</strong> from Nigeria</p>
+    <p class="tagline">
+      I am 17 years old and I build responsive, clean, and interactive websites.
+      I enjoy turning ideas into working code, one line at a time.
+    </p>
+    <div class="buttons">
+      <a href="#projects" class="btn primary">View My Work</a>
+      <a href="#contact" class="btn">Contact Me</a>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section id="about">
+    <h2>About <span>Me</span></h2>
+    <div class="about-text reveal">
+      <p>
+        Hello, my name is Alamin Opemipo Abisiga, and I am a young developer from Nigeria.
+        Web development is my main passion. I love creating pages that look good on every
+        screen and that feel smooth and fast to use.
+      </p>
+      <p>
+        Alongside the web, I am also learning C++ and improving my problem-solving skills.
+        I am always eager to learn new tools, read documentation, and build real projects
+        that make a difference.
+      </p>
+    </div>
+  </section>
+
+  <!-- Skills -->
+  <section id="skills">
+    <h2>My <span>Skills</span></h2>
+    <div class="skills-grid">
+
+      <div class="skill-card reveal">
+        <h3>Front-End Development</h3>
+        <div class="skill-item">
+          <div class="label"><span>HTML5 / XHTML</span><span>90%</span></div>
+          <div class="bar"><div class="fill" data-width="90%"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="label"><span>CSS3</span><span>85%</span></div>
+          <div class="bar"><div class="fill" data-width="85%"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="label"><span>JavaScript</span><span>80%</span></div>
+          <div class="bar"><div class="fill" data-width="80%"></div></div>
+        </div>
+      </div>
+
+      <div class="skill-card reveal">
+        <h3>Back-End and Data</h3>
+        <div class="skill-item">
+          <div class="label"><span>Node.js</span><span>75%</span></div>
+          <div class="bar"><div class="fill" data-width="75%"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="label"><span>XML</span><span>70%</span></div>
+          <div class="bar"><div class="fill" data-width="70%"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="label"><span>Python</span><span>55%</span></div>
+          <div class="bar"><div class="fill" data-width="55%"></div></div>
+        </div>
+      </div>
+
+      <div class="skill-card reveal">
+        <h3>Currently Learning</h3>
+        <div class="skill-item">
+          <div class="label"><span>C++</span><span>35%</span></div>
+          <div class="bar"><div class="fill" data-width="35%"></div></div>
+        </div>
+        <p class="learning">
+          I am working on building my C++ fundamentals, including memory management,
+          data structures, and object-oriented design.
+        </p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Projects -->
+  <section id="projects">
+    <h2>Featured <span>Projects</span></h2>
+    <div class="projects-grid">
+
+      <!-- TODO: Replace the href values below with your real GitHub repository links -->
+      <div class="project-card reveal">
+        <h3>Project One</h3>
+        <p>Short description of what this project does and what you learned building it.</p>
+        <div class="tags">
+          <span>HTML5</span><span>CSS3</span><span>JavaScript</span>
+        </div>
+        <div class="project-links">
+          <a href="https://github.com/your-username/project-one" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://your-username.github.io/project-one" target="_blank" rel="noopener">Live Demo</a>
+        </div>
+      </div>
+
+      <div class="project-card reveal">
+        <h3>Project Two</h3>
+        <p>Short description of this project. Mention the problem it solves or the feature it adds.</p>
+        <div class="tags">
+          <span>Node.js</span><span>JavaScript</span>
+        </div>
+        <div class="project-links">
+          <a href="https://github.com/your-username/project-two" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://your-username.github.io/project-two" target="_blank" rel="noopener">Live Demo</a>
+        </div>
+      </div>
+
+      <div class="project-card reveal">
+        <h3>Project Three</h3>
+        <p>Short description of this project. You can use it for XML data or a Python script.</p>
+        <div class="tags">
+          <span>XML</span><span>Python</span>
+        </div>
+        <div class="project-links">
+          <a href="https://github.com/your-username/project-three" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://your-username.github.io/project-three" target="_blank" rel="noopener">Live Demo</a>
+        </div>
+      </div>
+
+      <!-- TODO: Copy a project-card block to add more projects -->
+
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact" class="contact">
+    <h2>Get In <span>Touch</span></h2>
+    <p>
+      I am open to internships, freelance web projects, and collaborations.
+      Feel free to reach out and say hello.
+    </p>
+    <!-- TODO: Replace with your real email and GitHub profile -->
+    <div class="social">
+      <a href="mailto:your-email@example.com" class="btn primary">Email Me</a>
+      <a href="https://github.com/your-username" target="_blank" rel="noopener" class="btn">GitHub Profile</a>
+    </div>
+  </section>
+
+  <footer>
+    <p>&copy; <span id="year"></span> Alamin Opemipo Abisiga. Built with HTML5, CSS3, and JavaScript.</p>
+  </footer>
+
+  <script>
+    // Set the current year in the footer
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Mobile menu toggle
+    const menuToggle = document.getElementById('menuToggle');
+    const navMenu = document.getElementById('navMenu');
+    menuToggle.addEventListener('click', () => navMenu.classList.toggle('open'));
+
+    // Close the mobile menu when a link is clicked
+    navMenu.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => navMenu.classList.remove('open'));
+    });
+
+    // Light / dark theme with saved preference
+    const themeToggle = document.getElementById('themeToggle');
+    const savedTheme = localStorage.getItem('theme');
+    if (savedTheme === 'light') {
+      document.body.classList.add('light');
+      themeToggle.textContent = 'Dark Mode';
+    }
+    themeToggle.addEventListener('click', () => {
+      document.body.classList.toggle('light');
+      const isLight = document.body.classList.contains('light');
+      themeToggle.textContent = isLight ? 'Dark Mode' : 'Light Mode';
+      localStorage.setItem('theme', isLight ? 'light' : 'dark');
+    });
+
+    // Reveal sections and animate skill bars when they scroll into view
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          entry.target.querySelectorAll('.fill').forEach(bar => {
+            bar.style.width = bar.dataset.width;
+          });
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.2 });
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
